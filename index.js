@@ -9,7 +9,7 @@ const db = new pg.Client({
   user: "postgres",
   host: "localhost",
   database: "world",
-  password: "87654321",
+  password: "",
   port: 5432,
 });
 db.connect();
@@ -94,7 +94,7 @@ app.post("/add", async (req, res) => {
       "INSERT INTO visited_countries (country_code,user_id) VALUES ($1,$2)",
       [countryCode, currentUserId],
     );
-        let countries = await checkVisisted(currentUserId);
+    let countries = await checkVisisted(currentUserId);
     let color = (
       await db.query("select color from users where id=$1", [currentUserId])
     ).rows[0].color;
