@@ -19,10 +19,6 @@ app.use(express.static("public"));
 
 let currentUserId;
 
-// let users = [
-//   { id: 1, name: "Angela", color: "teal" },
-//   { id: 2, name: "Jack", color: "powderblue" },
-// ];
 let users = [];
 
 async function generateArray() {
@@ -151,8 +147,6 @@ app.post("/user", async (req, res) => {
 });
 
 app.post("/new", async (req, res) => {
-  //Hint: The RETURNING keyword can return the data that was inserted.
-  //https://www.postgresql.org/docs/current/dml-returning.html
   let name = req.body.name;
   let color = req.body.color;
   let result = await db.query(
